@@ -174,3 +174,19 @@ test("unknown tool and unknown source are rejected with a clear error", async ()
   assert.match(badSource.content[0].text, /Unknown source/);
   await client.close();
 });
+
+test("server announces the version from package.json", async () => {
+  // Regression test: VERSION was hardcoded at "0.1.0" while package.json
+  // moved to 0.1.2, so the shipped server announced the wrong version.
+  // The server now reads it from package.json; this test pins the two
+  // together so a future drift fails loudly instead of shipping quietly.
+  const { readFileSync } = await import("node:fs");
+  const pkg = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  const client = await connect();
+  const serverVersion = client.getServerVersion();
+  assert.equal(serverVersion.name, "rudow-local");
+  assert.equal(serverVersion.version, pkg.version);
+  await client.close();
+});

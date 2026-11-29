@@ -7,6 +7,9 @@
 // account, and sends nothing anywhere. Log files are re-read when they
 // change, so a growing file is picked up on the next tool call.
 
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -20,7 +23,18 @@ import { handleTool, isKnownTool } from "./handlers.js";
 import { LogStore } from "./store.js";
 import { TOOLS } from "./tools.js";
 
-export const VERSION = "0.1.0";
+// VERSION is read from package.json at startup, so the version the server
+// announces can never drift from the published one again. It was hardcoded
+// at "0.1.0" while package.json moved to 0.1.2, so the shipped server
+// announced the wrong version.
+const packageJsonPath = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "package.json",
+);
+export const VERSION: string = JSON.parse(
+  readFileSync(packageJsonPath, "utf8"),
+).version;
 
 function errorResult(message: string): CallToolResult {
   return {
