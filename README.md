@@ -1,5 +1,7 @@
 # Rudow Local MCP Server
 
+[![Markera-OU/rudow-local-mcp MCP server](https://glama.ai/mcp/servers/Markera-OU/rudow-local-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Markera-OU/rudow-local-mcp)
+
 Let your AI coding agent read your own log files. Ask things like:
 
 - "Why is checkout failing right now?"
