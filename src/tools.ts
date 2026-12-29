@@ -4,8 +4,8 @@
 // (https://mcp.rudow.ai/mcp) wherever the concept applies to local files.
 // The hosted server takes a `project_id`; this server takes a `source`
 // instead, which names one of the configured log files (see list_sources).
-// Hosted-only tools are not listed here: semantic_search needs
-// embeddings, and the setup and incident-action tools (create_project,
+// Hosted-only tools are not listed here: semantic_search, and the
+// setup and incident-action tools (create_project,
 // resolve_incident, request_postmortem and friends) belong to hosted
 // Rudow. list_sources replaces list_projects.
 

@@ -187,7 +187,7 @@ Locally detected incidents are always `open`. There is no resolve action here; t
 
 ### Out of scope
 
-- **`semantic_search` is not implemented.** It needs embeddings and a vector store, which do not fit a local, no-network tool. Use `query_logs` with a text substring instead.
+- **`semantic_search` is not implemented.** Use `query_logs` with a text substring instead.
 - **Hosted setup and incident-action tools are not implemented.** `create_project`, `create_ingest_key`, `check_ingestion`, `resolve_incident`, `request_postmortem` and `update_postmortem` belong to hosted Rudow, where projects, teams and post-mortems live.
 
 ## Privacy
@@ -204,7 +204,7 @@ This builds the project and runs the test suite: unit tests for parsing, aggrega
 
 ## Going further with Rudow
 
-This tool covers your own log files on your own machine. Hosted [Rudow](https://rudow.ai) adds what a local file reader cannot: live log ingest from your running apps, teams and shared projects, history beyond what is on disk, alerting, automatic incident detection and post-mortems from live logs, and semantic search across everything you have logged. Same idea, same read-only approach, for production systems.
+This tool covers your own log files on your own machine. Hosted [Rudow](https://rudow.ai) adds what a local file reader cannot: live log ingest from your running apps, teams and shared projects, history beyond what is on disk, alerting, automatic incident detection and post-mortems from live logs, and keyword search across everything you have logged. Read tools by default, with setup and incident actions behind a Read & write key.
 
 ## License
 
